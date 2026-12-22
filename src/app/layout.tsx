@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Jost, Playfair_Display } from "next/font/google";
 import { CartDrawer } from "@/components/CartDrawer";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileNav } from "@/components/MobileNav";
@@ -28,13 +29,17 @@ const jost = Jost({
 
 export const metadata: Metadata = {
   title: {
-    default: "AVANYA — Elegance, Woven For You",
-    template: "%s | AVANYA",
+    default: "SKANDA FASHION — Elegance, Woven For You",
+    template: "%s | SKANDA FASHION",
+  },
+  icons: {
+    icon: "/assets/skanda-logo.png",
+    apple: "/assets/skanda-logo.png",
   },
   description:
-    "Avanya is a premium Indian women's fashion house. Shop sarees, dresses, kurtis, ethnic and western wear crafted with timeless elegance.",
+    "Skanda Fashion is a premium Indian women's fashion house. Shop sarees, dresses, kurtis, ethnic and western wear crafted with timeless elegance.",
   openGraph: {
-    title: "AVANYA — Elegance, Woven For You",
+    title: "SKANDA FASHION — Elegance, Woven For You",
     description:
       "Timeless Indian fashion, thoughtfully crafted for the modern woman. Designed in Jaipur, worn with love everywhere.",
     type: "website",
@@ -63,6 +68,7 @@ export default function RootLayout({
           <QuickViewModal />
           <SizeGuideModal />
           <Toast />
+          <FloatingWhatsApp />
         </StoreProvider>
       </body>
     </html>

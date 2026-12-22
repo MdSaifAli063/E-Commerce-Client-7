@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
-import { fmt, IMG_BASE, off, starStr } from "@/data/catalog";
+import { IMG_BASE, starStr } from "@/data/catalog";
 
 export function QuickViewModal() {
   const { quickViewProduct, setQuickViewProduct, buyDefault } = useStore();
@@ -68,15 +68,6 @@ export function QuickViewModal() {
                   {quickViewProduct.rating}
                 </b>{" "}
                 ({quickViewProduct.reviews} reviews)
-              </div>
-              <div className="text-[22px] font-medium mt-3.5 mb-1">
-                {fmt(quickViewProduct.price)}
-                <s className="text-[16px] text-ink-soft font-light ml-2.5">
-                  {fmt(quickViewProduct.mrp)}
-                </s>
-                <span className="text-[14px] text-gold ml-2.5">
-                  {off(quickViewProduct)}% off
-                </span>
               </div>
               <p className="text-[14px] text-ink-soft mt-3.5 mb-[22px]">
                 {quickViewProduct.desc}

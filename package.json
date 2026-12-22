@@ -1,8 +1,8 @@
 {
-  "name": "avanya-boutique",
+  "name": "skanda-fashion",
   "version": "1.0.0",
   "private": true,
-  "description": "AVANYA — Premium Indian Women's Fashion Storefront built with Next.js, TypeScript, and Tailwind CSS.",
+  "description": "SKANDA FASHION — Premium Indian Women's Fashion Storefront built with Next.js, TypeScript, and Tailwind CSS.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

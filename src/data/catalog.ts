@@ -488,14 +488,21 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const CATS: CategoryTile[] = [
-  { name: "Sarees", img: "hero.jpg", href: "/sarees" },
-  { name: "Dresses", img: "dress4.jpg", href: "/dresses" },
+  { name: "Three-Piece Sets", img: "ethnic2.jpg", href: "/ethnic" },
   { name: "Kurtis", img: "kurti1.jpg", href: "/kurtis" },
-  { name: "Ethnic Wear", img: "ethnic1.jpg", href: "/ethnic" },
-  { name: "Western Wear", img: "coord4.jpg", href: "/western" },
-  { name: "Co-ord Sets", img: "coord1.jpg", href: "/western?sub=Co-ord%20Sets" },
-  { name: "Tops", img: "coord5.jpg", href: "/western?sub=Tops" },
-  { name: "Accessories", img: "dress3.jpg", href: "/shop?cat=accessories" },
+  { name: "Party Wear", img: "dress4.jpg", href: "/dresses" },
+  { name: "Casual & Everyday Wear", img: "dress1.jpg", href: "/shop" },
+  { name: "Two-Piece / Co-ord Sets", img: "coord1.jpg", href: "/western" },
+  { name: "Women's Jeans", img: "coord3.jpg", href: "/western?sub=Jeans" },
+  { name: "Jeans Kurti", img: "ethnic3.jpg", href: "/kurtis" },
+  { name: "Jeans Western Wear", img: "coord4.jpg", href: "/western?sub=Jeans" },
+  { name: "Nightwear", img: "coord6.jpg", href: "/dresses" },
+  { name: "Sarees", img: "hero.jpg", href: "/sarees" },
+  {
+    name: "Western Party Wear",
+    img: "coord2.jpg",
+    href: "/dresses?sub=Party%20Dresses",
+  },
 ];
 
 export const COLLECTIONS: Record<

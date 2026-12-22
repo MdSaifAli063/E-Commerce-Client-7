@@ -3,7 +3,7 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Avanya Privacy Policy — how we collect, use, and protect your data.",
+  description: "Skanda Fashion Privacy Policy — how we collect, use, and protect your data.",
 };
 
 export default function PrivacyPage() {
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
               1. Information We Collect
             </h3>
             <p className="mb-3.5">
-              When you shop with Avanya, we collect your name, contact details,
+              When you shop with Skanda Fashion, we collect your name, contact details,
               delivery address and order history. Payment information is
               processed by PCI-DSS compliant gateways and is never stored on our
               servers.
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             </h3>
             <p className="mb-3.5">
               You may request access, correction or deletion of your data at any
-              time by writing to privacy@avanya.in. Cookie preferences can be
+              time by writing to skandafashion666@gmail.com. Cookie preferences can be
               managed in your browser settings.
             </p>
 

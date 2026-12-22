@@ -19,7 +19,7 @@ export default function AccountPage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              showToast("Welcome back to Avanya ✦");
+              showToast("Welcome back to Skanda Fashion ✦");
             }}
             className="bg-white border border-line rounded-[10px] p-7"
           >
@@ -52,7 +52,7 @@ export default function AccountPage() {
               Sign In
             </button>
             <p className="text-center text-[13px] text-ink-soft mt-4">
-              New to Avanya?{" "}
+              New to Skanda Fashion?{" "}
               <Link
                 href="/contact"
                 className="text-gold border-b border-gold"
