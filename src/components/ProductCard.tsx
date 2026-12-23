@@ -61,18 +61,18 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
           </svg>
         </button>
 
-        <div className="absolute left-3 right-3 bottom-3 z-10 flex gap-2 transition-all duration-400 sm:opacity-0 sm:translate-y-3 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
+        <div className="absolute left-1.5 right-1.5 bottom-1.5 sm:left-3 sm:right-3 sm:bottom-3 z-10 flex flex-row gap-1 sm:gap-2 transition-all duration-400 sm:opacity-0 sm:translate-y-3 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
           <button
             type="button"
             onClick={() => setQuickViewProduct(product)}
-            className="flex-1 text-[10px] sm:text-[11px] tracking-[0.16em] uppercase font-medium py-2.5 sm:py-3 px-1 sm:px-2 rounded-[6px] bg-white/95 text-ink hover:bg-ink hover:text-cream transition-colors backdrop-blur-sm cursor-pointer"
+            className="flex-1 text-[9px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.16em] uppercase font-medium py-1.5 sm:py-3 px-1 sm:px-2 rounded-[5px] sm:rounded-[6px] bg-white/95 text-ink hover:bg-ink hover:text-cream transition-colors backdrop-blur-sm cursor-pointer whitespace-nowrap"
           >
             Quick View
           </button>
           <button
             type="button"
             onClick={() => buyDefault(product.id)}
-            className="flex-1 text-[10px] sm:text-[11px] tracking-[0.16em] uppercase font-medium py-2.5 sm:py-3 px-1 sm:px-2 rounded-[6px] bg-ink text-cream hover:bg-gold transition-colors cursor-pointer"
+            className="flex-1 text-[9px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.16em] uppercase font-medium py-1.5 sm:py-3 px-1 sm:px-2 rounded-[5px] sm:rounded-[6px] bg-ink text-cream hover:bg-gold transition-colors cursor-pointer whitespace-nowrap"
           >
             Add to Bag
           </button>

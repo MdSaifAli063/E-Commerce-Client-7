@@ -93,9 +93,9 @@ export function CartDrawer() {
               return (
                 <div
                   key={`${item.id}-${item.size}-${item.color}`}
-                  className="grid grid-cols-[86px_1fr_auto] gap-4 py-4 border-b border-line"
+                  className="grid grid-cols-[72px_1fr_auto] sm:grid-cols-[86px_1fr_auto] gap-3 sm:gap-4 py-4 border-b border-line"
                 >
-                  <div className="relative w-[86px] h-[108px] rounded-[8px] overflow-hidden bg-beige">
+                  <div className="relative w-[72px] h-[94px] sm:w-[86px] sm:h-[108px] rounded-[8px] overflow-hidden bg-beige">
                     <Image
                       src={`${IMG_BASE}${p.img}`}
                       alt={p.name}

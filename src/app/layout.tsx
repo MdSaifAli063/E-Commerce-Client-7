@@ -10,6 +10,7 @@ import { SearchVeil } from "@/components/SearchVeil";
 import { SizeGuideModal } from "@/components/SizeGuideModal";
 import { Toast } from "@/components/Toast";
 import { StoreProvider } from "@/context/StoreContext";
+import { STORE_CONFIG } from "@/data/storeConfig";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -27,23 +28,144 @@ const jost = Jost({
   display: "swap",
 });
 
+const siteUrl = STORE_CONFIG.siteUrl;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "SKANDA FASHION — Elegance, Woven For You",
-    template: "%s | SKANDA FASHION",
-  },
-  icons: {
-    icon: "/assets/skanda-logo.png",
-    apple: "/assets/skanda-logo.png",
+    default: "SKANDA FASHIONS — All Types Of Western & Indian Collection",
+    template: "%s | SKANDA FASHIONS",
   },
   description:
-    "Skanda Fashion is a premium Indian women's fashion house. Shop sarees, dresses, kurtis, ethnic and western wear crafted with timeless elegance.",
-  openGraph: {
-    title: "SKANDA FASHION — Elegance, Woven For You",
-    description:
-      "Timeless Indian fashion, thoughtfully crafted for the modern woman. Designed in Jaipur, worn with love everywhere.",
-    type: "website",
+    "Skanda Fashions in Kengeri Satellite Town, Bengaluru — Shop Sarees, 3-Piece Kurti & Party Wear Sets, 2-Piece Co-ord Sets, Western Wear, Jeans, Short Tops, Night Wear & Leggings.",
+  keywords: [
+    "Skanda Fashions",
+    "ladies wear Bengaluru",
+    "Kengeri Satellite Town boutique",
+    "sarees Bengaluru",
+    "3 piece kurti set",
+    "party wear 3 piece set",
+    "2 piece co-ord set",
+    "women western wear",
+    "womens jeans",
+    "short tops",
+    "chudidar",
+    "anarkali",
+    "sharara",
+    "night wear",
+    "leggings and palazzo",
+  ],
+  authors: [{ name: "Skanda Fashions", url: siteUrl }],
+  creator: "Skanda Fashions",
+  publisher: "Skanda Fashions",
+  category: "fashion",
+  alternates: {
+    canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: "/icon",
+    shortcut: "/icon",
+    apple: "/apple-icon",
+  },
+  openGraph: {
+    title: "SKANDA FASHIONS — All Types Of Western & Indian Collection",
+    description:
+      "All Types Of Western & Indian Collection in Kengeri Satellite Town, Bengaluru. Festival Offer: Up to 30% Off.",
+    url: siteUrl,
+    type: "website",
+    locale: "en_IN",
+    siteName: "Skanda Fashions",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Skanda Fashions — All Types Of Western & Indian Ladies Collection",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SKANDA FASHIONS — All Types Of Western & Indian Collection",
+    description:
+      "Shop Sarees, 3-Piece Sets, Kurtis, Co-ord Sets, Jeans & Western Wear at Skanda Fashions, Bengaluru.",
+    images: ["/og-image.jpg"],
+  },
+};
+
+const STORE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ClothingStore",
+      "@id": `${siteUrl}/#store`,
+      name: STORE_CONFIG.name,
+      url: siteUrl,
+      logo: `${siteUrl}/assets/skanda-social-logo.png`,
+      image: `${siteUrl}/og-image.jpg`,
+      description:
+        "All Types Of Western & Indian Ladies Collection in Kengeri Satellite Town, Bengaluru. Sarees, 3-Piece Kurti & Party Wear Sets, 2-Piece Co-ord Sets, Jeans, Short Tops, Night Wear & Leggings.",
+      email: STORE_CONFIG.email,
+      telephone: STORE_CONFIG.phones.map((p) => p.display),
+      priceRange: "₹₹",
+      currenciesAccepted: "INR",
+      paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Net Banking",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Kengeri Satellite Town",
+        addressLocality: "Bengaluru",
+        addressRegion: "Karnataka",
+        postalCode: "560060",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 12.9177,
+        longitude: 77.4833,
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "10:00",
+          closes: "19:00",
+        },
+      ],
+      hasMap: STORE_CONFIG.googleMapsDirectionsUrl,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: STORE_CONFIG.name,
+      publisher: { "@id": `${siteUrl}/#store` },
+      inLanguage: "en-IN",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${siteUrl}/search?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -53,11 +175,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${playfair.variable} ${jost.variable}`}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STORE_JSON_LD) }}
+        />
         <StoreProvider>
           <Header />
           <MobileNav />

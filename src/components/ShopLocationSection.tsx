@@ -133,12 +133,20 @@ export function ShopLocationSection() {
 
           {/* Responsive Google Map */}
           <Reveal delayMs={80} className="h-full">
-            <div className="rounded-[14px] overflow-hidden border border-line bg-beige h-full min-h-[300px] sm:min-h-[360px] flex">
+            <div className="relative rounded-[14px] overflow-hidden border border-line bg-beige w-full h-[320px] sm:h-[380px] lg:h-full lg:min-h-[400px]">
               {hasMap ? (
                 <iframe
                   title={`${STORE_CONFIG.name} Map Location`}
                   src={STORE_CONFIG.googleMapsEmbedUrl}
-                  className="w-full h-full min-h-[300px] sm:min-h-[360px] border-0"
+                  width="100%"
+                  height="100%"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    border: 0,
+                    display: "block",
+                  }}
+                  className="absolute inset-0 w-full h-full border-0"
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"

@@ -114,14 +114,14 @@ export function ProductDetailView({
               />
             </div>
 
-            <div className="flex gap-3 mt-3">
+            <div className="flex gap-3 mt-3 overflow-x-auto no-scrollbar pb-1">
               {thumbs.map((t, i) => (
                 <button
                   key={`${t}-${i}`}
                   type="button"
                   onClick={() => setActiveImg(t)}
                   aria-label={`View image ${i + 1}`}
-                  className={`relative w-[76px] h-24 rounded-[8px] overflow-hidden border bg-beige transition-colors cursor-pointer ${
+                  className={`relative w-[72px] h-[92px] sm:w-[76px] sm:h-24 shrink-0 rounded-[8px] overflow-hidden border bg-beige transition-colors cursor-pointer ${
                     activeImg === t ? "border-gold" : "border-transparent"
                   }`}
                 >
@@ -246,7 +246,7 @@ export function ProductDetailView({
                 onClick={() =>
                   addToCart(product.id, selectedSize, selectedColor, qty, true)
                 }
-                className="flex-1 min-w-[160px] inline-flex items-center justify-center text-[12px] tracking-[0.22em] uppercase font-medium px-[34px] py-4 rounded-[6px] bg-ink text-cream hover:bg-[#443d36] transition-all cursor-pointer"
+                className="w-full sm:w-auto sm:flex-1 min-w-[160px] min-h-[48px] inline-flex items-center justify-center text-[12px] tracking-[0.22em] uppercase font-medium px-[34px] py-4 rounded-[6px] bg-ink text-cream hover:bg-[#443d36] transition-all cursor-pointer"
               >
                 Add to Bag
               </button>
@@ -256,7 +256,7 @@ export function ProductDetailView({
                   addToCart(product.id, selectedSize, selectedColor, qty, false);
                   router.push("/checkout");
                 }}
-                className="flex-1 min-w-[160px] inline-flex items-center justify-center text-[12px] tracking-[0.22em] uppercase font-medium px-[34px] py-4 rounded-[6px] bg-gold text-white hover:bg-gold-hover transition-all cursor-pointer"
+                className="flex-1 min-w-[140px] min-h-[48px] inline-flex items-center justify-center text-[12px] tracking-[0.22em] uppercase font-medium px-[28px] sm:px-[34px] py-4 rounded-[6px] bg-gold text-white hover:bg-gold-hover transition-all cursor-pointer"
               >
                 Buy Now
               </button>
@@ -372,7 +372,8 @@ export function ProductDetailView({
 
             {activeTab === 2 && (
               <p>
-                Orders are dispatched within 24–48 hours from our Jaipur studio.
+                Orders are dispatched within 24–48 hours from our Kengeri
+                Satellite Town, Bengaluru store.
                 Standard delivery takes 3–6 business days across India; express
                 delivery takes 1–3 business days. Shipping is complimentary on
                 orders above ₹999 (standard). You will receive tracking details

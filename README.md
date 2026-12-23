@@ -1,57 +1,34 @@
-# AVANYA — Premium Women's Fashion E-Commerce (Frontend)
+# SKANDA FASHIONS — Western & Indian Ladies Collection
 
-A complete, responsive boutique storefront. Pure HTML/CSS/JS — no build step, no dependencies.
+A production-ready Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 storefront for **Skanda Fashions**, Kengeri Satellite Town, Bengaluru – 560060.
 
-## Run it in VS Code
-1. Open this folder in VS Code (`File > Open Folder`).
-2. Run `npm install` once, then `npm run dev`.
-3. Open `http://localhost:5500` in your browser.
-
-This is a static site with no framework or runtime dependencies. You can also open
-`index.html` directly, or use the Live Server extension.
-
-## Deploy with GitHub Pages
-1. Create a new GitHub repository and keep it public if you are using GitHub Free.
-2. From this project folder, run:
+## Local Development
 
 ```bash
-git init
-git add .
-git commit -m "Create Avanya boutique storefront"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
+npm install
+cp .env.example .env
+# Add your RESEND_API_KEY in .env
+npm run dev
 ```
 
-3. In GitHub, open **Settings > Pages**, choose **Deploy from a branch**, select
-   `main` and `/ (root)`, then click **Save**.
-4. GitHub will publish the site at `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`.
+Open `http://localhost:3000`.
 
-## Project structure
-```
-avanya-boutique/
-├── index.html          # Single-page app shell (header, footer, drawers, modals)
-├── css/
-│   └── style.css       # Full design system (white/cream/beige, responsive, animations)
-├── js/
-│   ├── data.js         # PRODUCT catalogue + collections — SWAP THIS with a real API later
-│   └── app.js          # Router, cart/wishlist/checkout engine, all page renderers
-└── assets/             # Optimized fashion photography (JPEG, web-ready)
-```
+## Scripts
 
-## Features
-- 20+ routes: Home, Shop (filters + sorting), Sarees, Dresses, Kurtis, Ethnic, Western,
-  New Arrivals, Best Sellers, Product Details (zoom gallery, size/colour, reviews),
-  Wishlist, Cart, Checkout, Order Success, About, Contact, FAQ, Privacy, Terms, Shipping.
-- Working cart + wishlist persisted in localStorage (survives refresh).
-- Demo coupon: AVANYA10 (10% off). Free shipping over Rs.999.
-- Demo checkout — no real payment is processed.
+- `npm run dev` — Start development server
+- `npm run build` — Create optimized production build
+- `npm run start` — Start production server
+- `npm run typecheck` — Run TypeScript compiler check
+- `npm run lint` — Run ESLint
 
-## Customising
-- **Products/prices**: edit the `PRODUCTS` array in `js/data.js`.
-- **Colours/fonts**: CSS variables at the top of `css/style.css` (`:root`).
-- **Brand name**: search for "AVANYA" in `index.html`.
-- **Images**: drop replacements into `assets/` keeping the same filenames.
+## Deploy to Vercel
 
-(c) 2026 Avanya demo. Images are sourced from public web results for demo purposes only —
-replace with licensed photography before any commercial use.
+1. Push this repository to GitHub/GitLab/Bitbucket.
+2. Import the project in **Vercel** (`vercel.com/new`).
+3. Framework Preset is auto-detected as **Next.js** (also configured in `vercel.json`).
+4. Add the following **Environment Variables** in **Project Settings → Environment Variables**:
+   - `RESEND_API_KEY` — Your Resend API key (`re_...`)
+   - `RESEND_FROM_EMAIL` — `Skanda Fashions <onboarding@resend.dev>` (or your verified domain sender)
+   - `RESEND_TO_EMAIL` — `skandafashion666@gmail.com`
+   - `NEXT_PUBLIC_SITE_URL` *(optional)* — Your custom production domain (e.g. `https://skandafashions.in`); falls back automatically to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`.
+5. Click **Deploy**.

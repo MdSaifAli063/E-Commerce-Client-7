@@ -127,18 +127,26 @@ export function ContactSection({ id = "contact" }: { id?: string }) {
         }),
       });
 
+      const data = (await response.json().catch(() => ({}))) as {
+        error?: string;
+      };
+
       if (!response.ok) {
-        throw new Error(`Request failed with status ${response.status}`);
+        throw new Error(
+          data.error || `Request failed with status ${response.status}`
+        );
       }
 
       setStatus("success");
       setFeedback("Thank you for reaching out to Skanda Fashions. Your message has been sent.");
       setForm(INITIAL_FORM);
       setErrors({});
-    } catch {
+    } catch (err) {
       setStatus("error");
       setFeedback(
-        `We could not send your message right now. Please try again later, email ${STORE_CONFIG.email}, or message us on WhatsApp.`
+        err instanceof Error && err.message
+          ? err.message
+          : `We could not send your message right now. Please try again later, email ${STORE_CONFIG.email}, or message us on WhatsApp.`
       );
     }
   };
@@ -149,18 +157,6 @@ export function ContactSection({ id = "contact" }: { id?: string }) {
       className="py-16 md:py-[88px] bg-cream border-t border-line scroll-mt-24"
     >
       <div className="w-[min(1280px,92%)] mx-auto">
-        <Reveal className="text-center mb-10 sm:mb-14">
-          <div className="text-[11px] tracking-[0.32em] uppercase text-gold font-medium">
-            {STORE_CONFIG.name}
-          </div>
-          <h2 className="font-serif text-[clamp(30px,4vw,46px)] mt-2.5 mb-3 tracking-[0.04em]">
-            GET IN TOUCH
-          </h2>
-          <p className="text-ink-soft text-[15px] max-w-[540px] mx-auto">
-            We&rsquo;d love to hear from you. Visit our store or connect with us.
-          </p>
-        </Reveal>
-
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-11 items-start">
           {/* Contact Details + Map */}
           <div className="space-y-5">
@@ -277,11 +273,19 @@ export function ContactSection({ id = "contact" }: { id?: string }) {
             <Reveal delayMs={80}>
               <div className="bg-white border border-line rounded-[12px] overflow-hidden">
                 {hasMap ? (
-                  <div className="relative w-full h-[260px] sm:h-[300px]">
+                  <div className="relative w-full h-[280px] sm:h-[320px]">
                     <iframe
                       title={`${STORE_CONFIG.name} Location Map`}
                       src={STORE_CONFIG.googleMapsEmbedUrl}
-                      className="w-full h-full border-0"
+                      width="100%"
+                      height="100%"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        border: 0,
+                        display: "block",
+                      }}
+                      className="absolute inset-0 w-full h-full border-0"
                       loading="lazy"
                       allowFullScreen
                       referrerPolicy="no-referrer-when-downgrade"
@@ -440,7 +444,7 @@ export function ContactSection({ id = "contact" }: { id?: string }) {
                     type="tel"
                     value={form.phone}
                     onChange={(e) => handleChange("phone", e.target.value)}
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 91872 23929"
                     aria-invalid={Boolean(errors.phone)}
                     className={`w-full border rounded-[6px] px-3.5 py-3 text-[15px] bg-white outline-none transition-colors focus:border-gold ${
                       errors.phone ? "border-[#B42318]" : "border-line"

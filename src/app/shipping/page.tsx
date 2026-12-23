@@ -23,7 +23,7 @@ export default function ShippingPage() {
             <ul className="mb-3.5 ml-5 list-disc space-y-2">
               <li>
                 <b className="text-ink font-medium">Dispatch:</b> Within 24–48
-                hours from our Jaipur studio
+                hours from our Kengeri Satellite Town, Bengaluru store
               </li>
               <li>
                 <b className="text-ink font-medium">Standard:</b> 3–6 business
