@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NewArrivalsScroller } from "@/components/NewArrivalsScroller";
+import { FestiveOffersSection } from "@/components/FestiveOffersSection";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
+import { ShopGallerySection } from "@/components/ShopGallerySection";
+import { ShopLocationSection } from "@/components/ShopLocationSection";
 import { CATS, IMG_BASE, PRODUCTS } from "@/data/catalog";
 
 const IG_IMAGES = ["hero", "ethnic4", "dress4", "coord1", "saree4", "ethnic2"];
 
 export default function HomePage() {
-  const newArrivals = PRODUCTS.filter((p) => p.isNew).slice(0, 8);
   const bestSellers = PRODUCTS.filter((p) => p.isBest).slice(0, 4);
 
   return (
@@ -18,7 +19,7 @@ export default function HomePage() {
         <div className="absolute inset-0">
           <Image
             src={`${IMG_BASE}hero.jpg`}
-            alt="Avanya — elegant Indian fashion"
+            alt="Skanda Fashion — elegant Indian fashion"
             fill
             priority
             sizes="100vw"
@@ -90,7 +91,7 @@ export default function HomePage() {
               Shop By Category
             </h2>
             <p className="text-ink-soft text-[15px] tracking-[0.02em]">
-              Eight worlds of style, one signature elegance.
+              Eleven curated collections, tailored for every woman and occasion.
             </p>
           </Reveal>
 
@@ -130,8 +131,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* New Arrivals Scroller */}
-      <NewArrivalsScroller products={newArrivals} />
+      {/* Festive Special Offers */}
+      <FestiveOffersSection />
 
       {/* Promo Banner */}
       <section className="py-16 md:py-[88px]">
@@ -145,7 +146,7 @@ export default function HomePage() {
             >
               <div className="p-[clamp(36px,6vw,80px)] flex flex-col justify-center items-start">
                 <div className="text-[11px] tracking-[0.32em] uppercase text-gold font-medium">
-                  The Avanya Philosophy
+                  The Skanda Fashion Philosophy
                 </div>
                 <h2 className="font-serif text-[clamp(28px,3.6vw,46px)] mt-3.5 mb-4">
                   Timeless Styles,
@@ -216,7 +217,7 @@ export default function HomePage() {
             <Reveal className="group relative rounded-[10px] overflow-hidden aspect-[4/5] bg-beige">
               <Image
                 src={`${IMG_BASE}atelier.jpg`}
-                alt="The Avanya atelier"
+                alt="The Skanda Fashion atelier"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-1200 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-105"
@@ -234,7 +235,7 @@ export default function HomePage() {
               </h2>
               <p className="text-ink-soft mb-4 max-w-[480px]">
                 We believe fashion is more than what you wear — it is how you
-                express yourself. Every Avanya piece begins on the looms of
+                express yourself. Every Skanda Fashion piece begins on the looms of
                 artisan clusters across India and ends in your most cherished
                 moments.
               </p>
@@ -309,13 +310,13 @@ export default function HomePage() {
         <div className="w-[min(1280px,92%)] mx-auto">
           <Reveal className="text-center mb-8 sm:mb-12">
             <div className="text-[11px] tracking-[0.32em] uppercase text-gold font-medium">
-              @avanya.official
+              @skandafashion.official
             </div>
             <h2 className="font-serif text-[clamp(28px,4vw,44px)] mt-2.5 mb-2">
               Follow Our Style
             </h2>
             <p className="text-ink-soft text-[15px] tracking-[0.02em]">
-              Real women, real moments, real Avanya.
+              Real women, real moments, real Skanda Fashion.
             </p>
           </Reveal>
 
@@ -328,7 +329,7 @@ export default function HomePage() {
                 >
                   <Image
                     src={`${IMG_BASE}${g}.jpg`}
-                    alt="Avanya on Instagram"
+                    alt="Skanda Fashion on Instagram"
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1080px) 33vw, 16vw"
                     className="object-cover transition-transform duration-900 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-110"
@@ -350,6 +351,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Shop Gallery */}
+      <ShopGallerySection />
+
+      {/* Store Location */}
+      <ShopLocationSection />
     </>
   );
 }

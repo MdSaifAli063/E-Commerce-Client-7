@@ -5,13 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/context/StoreContext";
-import {
-  CATEGORY_LABELS,
-  fmt,
-  IMG_BASE,
-  off,
-  starStr,
-} from "@/data/catalog";
+import { CATEGORY_LABELS, IMG_BASE, starStr } from "@/data/catalog";
 import type { Product } from "@/types";
 import { ProductCard } from "./ProductCard";
 
@@ -64,7 +58,6 @@ export function ProductDetailView({
   const [isZoomed, setIsZoomed] = useState(false);
 
   const wished = inWish(product.id);
-  const discount = off(product);
   const categoryHref =
     product.cat === "accessories" ? "/shop?cat=accessories" : `/${product.cat}`;
 
@@ -163,19 +156,6 @@ export function ProductDetailView({
               </span>
               <span className="text-gold">·</span>
               <span>{product.isNew ? "New Arrival" : "In Stock"}</span>
-            </div>
-
-            <div className="text-[26px] font-medium mt-3.5 mb-1">
-              {fmt(product.price)}
-              <s className="text-[17px] text-ink-soft font-light ml-2.5">
-                {fmt(product.mrp)}
-              </s>
-              <span className="text-[14px] text-gold ml-2.5">
-                {discount}% OFF
-              </span>
-            </div>
-            <div className="text-[12px] text-ink-soft mb-[22px]">
-              MRP inclusive of all taxes
             </div>
 
             {/* Color */}

@@ -1,9 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useStore } from "@/context/StoreContext";
+import {
+  DEFAULT_FESTIVE_PROMO,
+  getActiveFestivalPromotion,
+} from "@/data/festiveOffers";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -12,8 +17,56 @@ const NAV_LINKS = [
   { href: "/dresses", label: "Dresses" },
   { href: "/ethnic", label: "Ethnic Wear" },
   { href: "/western", label: "Western Wear" },
-  { href: "/new", label: "New Arrivals" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact Us" },
 ];
+
+function MarqueeSegment({ isDuplicate = false }: { isDuplicate?: boolean }) {
+  const activeFestival = getActiveFestivalPromotion();
+  const promoLabel = activeFestival
+    ? `${activeFestival.name} Festive Sale`
+    : DEFAULT_FESTIVE_PROMO.heading;
+
+  return (
+    <div
+      className="flex shrink-0 items-center whitespace-nowrap"
+      aria-hidden={isDuplicate ? "true" : undefined}
+    >
+      <Link
+        href="/#festive-offers"
+        tabIndex={isDuplicate ? -1 : undefined}
+        className="text-gold-soft hover:text-cream transition-colors duration-200"
+      >
+        {promoLabel} · {DEFAULT_FESTIVE_PROMO.highlight}
+      </Link>
+      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
+        ·
+      </span>
+      <span>Sarees, Western Wear &amp; Party Sets 30% OFF</span>
+      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
+        ·
+      </span>
+      <span>Other Collections 10%–15% OFF</span>
+      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
+        ·
+      </span>
+      <span>Visit Our Shop</span>
+      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
+        ·
+      </span>
+      <Link
+        href="/contact"
+        tabIndex={isDuplicate ? -1 : undefined}
+        className="text-gold-soft hover:text-cream transition-colors duration-200 underline underline-offset-4 decoration-gold/60 hover:decoration-cream"
+      >
+        VISIT OUR SHOP | CONTACT US
+      </Link>
+      <span className="mx-5 sm:mx-8 text-gold/70" aria-hidden="true">
+        ✦
+      </span>
+    </div>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -39,10 +92,17 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-ink text-cream text-center text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.28em] uppercase py-[9px] px-3 font-normal">
-        Complimentary shipping on orders above{" "}
-        <span className="text-gold">₹999</span> &nbsp;·&nbsp; COD available
-        across India
+      <div
+        role="region"
+        aria-label="Store announcements and contact information"
+        className="marquee-container w-full overflow-hidden bg-ink text-cream text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.24em] uppercase py-[9px] font-normal"
+      >
+        <div className="marquee-track">
+          <MarqueeSegment />
+          <MarqueeSegment isDuplicate />
+          <MarqueeSegment isDuplicate />
+          <MarqueeSegment isDuplicate />
+        </div>
       </div>
 
       <header
@@ -50,12 +110,12 @@ export function Header() {
           scrolled ? "shadow-boutique-sm" : ""
         }`}
       >
-        <div className="w-[min(1280px,92%)] mx-auto flex items-center justify-between h-16 sm:h-[76px]">
+        <div className="w-[min(1280px,92%)] mx-auto flex items-center justify-between h-[72px] sm:h-[82px]">
           <button
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Menu"
-            className="lg:hidden relative w-[38px] h-[38px] grid place-items-center rounded-full hover:bg-cream transition-colors cursor-pointer"
+            className="xl:hidden relative w-[34px] h-[34px] sm:w-[38px] sm:h-[38px] grid place-items-center rounded-full hover:bg-cream transition-colors cursor-pointer shrink-0"
           >
             <svg
               viewBox="0 0 24 24"
@@ -68,13 +128,29 @@ export function Header() {
 
           <Link
             href="/"
-            className="font-serif text-[21px] sm:text-[26px] tracking-[0.35em] font-semibold"
+            aria-label="Skanda Fashion Home"
+            className="flex items-center gap-2 sm:gap-3 shrink-0"
           >
-            AVANY<em className="text-gold not-italic">A</em>
+            <Image
+              src="/assets/skanda-monogram.png"
+              alt="Skanda Fashion monogram"
+              width={64}
+              height={88}
+              priority
+              className="h-[36px] sm:h-[52px] w-auto object-contain mix-blend-multiply"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="font-serif text-[16px] sm:text-[24px] tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-ink">
+                SKANDA
+              </span>
+              <span className="font-sans text-[8px] sm:text-[10.5px] tracking-[0.34em] sm:tracking-[0.42em] font-medium text-gold mt-0.5 sm:mt-1 pl-[1px]">
+                FASHION
+              </span>
+            </span>
           </Link>
 
-          <nav aria-label="Main navigation" className="hidden lg:block">
-            <ul className="flex gap-[30px] list-none">
+          <nav aria-label="Main navigation" className="hidden xl:block mx-3">
+            <ul className="flex items-center gap-4 2xl:gap-5 list-none">
               {NAV_LINKS.map((link) => {
                 const active =
                   link.href === "/"
@@ -84,7 +160,7 @@ export function Header() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className={`text-[12px] tracking-[0.18em] uppercase font-normal relative py-1.5 text-ink after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-px after:bg-gold after:transition-all after:duration-350 ${
+                      className={`text-[10.5px] xl:text-[11.5px] tracking-[0.11em] xl:tracking-[0.15em] uppercase font-normal whitespace-nowrap relative py-1.5 text-ink after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-px after:bg-gold after:transition-all after:duration-350 ${
                         active ? "after:w-full" : "after:w-0 hover:after:w-full"
                       }`}
                     >
@@ -96,7 +172,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-5">
+          <div className="flex items-center gap-0.5 sm:gap-3 xl:gap-4 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -112,21 +188,6 @@ export function Header() {
                 <path d="M21 21l-4.35-4.35" />
               </svg>
             </button>
-
-            <Link
-              href="/account"
-              aria-label="Account"
-              className="relative w-[38px] h-[38px] grid place-items-center rounded-full hover:bg-cream transition-colors"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="w-5 h-5 stroke-ink fill-none"
-                strokeWidth={1.5}
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
-              </svg>
-            </Link>
 
             <Link
               href="/wishlist"

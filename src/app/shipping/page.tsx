@@ -3,7 +3,7 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Shipping & Returns",
-  description: "Clear shipping and 7-day easy returns policies at Avanya.",
+  description: "Clear shipping and 7-day easy returns policies at Skanda Fashion.",
 };
 
 export default function ShippingPage() {
@@ -66,8 +66,8 @@ export default function ShippingPage() {
               How To Initiate
             </h3>
             <p>
-              Write to care@avanya.in with your order number, or call +91 98765
-              43210 (Mon–Sat, 10 AM – 7 PM). Our courier partner will pick up
+              Write to skandafashion666@gmail.com with your order number, or call +91 9187223929
+              (Mon–Sat, 10 AM – 7 PM). Our courier partner will pick up
               from your doorstep — no printing, no post office queues.
             </p>
           </div>

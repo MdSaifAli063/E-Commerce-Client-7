@@ -3,7 +3,7 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms and conditions for shopping with Avanya.",
+  description: "Terms and conditions for shopping with Skanda Fashion.",
 };
 
 export default function TermsPage() {
@@ -21,7 +21,7 @@ export default function TermsPage() {
               1. General
             </h3>
             <p className="mb-3.5">
-              By accessing avanya.in you agree to these terms. Avanya reserves
+              By accessing Skanda Fashion you agree to these terms. Skanda Fashion reserves
               the right to update prices, promotions and policies without prior
               notice.
             </p>
@@ -56,8 +56,8 @@ export default function TermsPage() {
               5. Intellectual Property
             </h3>
             <p className="mb-3.5">
-              All content — imagery, text, designs and the Avanya mark — is the
-              property of Avanya and may not be reproduced without written
+              All content — imagery, text, designs and the Skanda Fashion mark — is the
+              property of Skanda Fashion and may not be reproduced without written
               permission.
             </p>
 

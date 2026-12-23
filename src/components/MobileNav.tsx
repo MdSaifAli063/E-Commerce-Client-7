@@ -1,20 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
 
+import { STORE_CONFIG } from "@/data/storeConfig";
+
 const MOBILE_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop All" },
+  { href: "/shop", label: "Shop" },
   { href: "/sarees", label: "Sarees" },
   { href: "/dresses", label: "Dresses" },
-  { href: "/kurtis", label: "Kurtis" },
   { href: "/ethnic", label: "Ethnic Wear" },
   { href: "/western", label: "Western Wear" },
-  { href: "/new", label: "New Arrivals" },
-  { href: "/bestsellers", label: "Best Sellers" },
   { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export function MobileNav() {
@@ -39,9 +39,28 @@ export function MobileNav() {
         }`}
       >
         <div className="flex justify-between items-center mb-[34px]">
-          <span className="font-serif text-[20px] tracking-[0.35em] font-semibold">
-            AVANY<em className="text-gold not-italic">A</em>
-          </span>
+          <Link
+            href="/"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="Skanda Fashion Home"
+            className="inline-flex items-center gap-2.5"
+          >
+            <Image
+              src="/assets/skanda-monogram.png"
+              alt="Skanda Fashion monogram"
+              width={56}
+              height={78}
+              className="h-[46px] w-auto object-contain mix-blend-multiply"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="font-serif text-[20px] tracking-[0.18em] font-semibold text-ink">
+                SKANDA
+              </span>
+              <span className="font-sans text-[9.5px] tracking-[0.42em] font-medium text-gold mt-1 pl-[1px]">
+                FASHION
+              </span>
+            </span>
+          </Link>
           <button
             type="button"
             onClick={() => setMobileNavOpen(false)}
@@ -71,10 +90,17 @@ export function MobileNav() {
           ))}
         </nav>
 
-        <div className="mt-[30px] text-[13px] text-ink-soft">
-          FREE SHIPPING ABOVE ₹999
-          <br />
-          care@avanya.in · +91 98765 43210
+        <div className="mt-[30px] text-[13px] text-ink-soft space-y-1">
+          <div className="font-medium text-ink">{STORE_CONFIG.name}</div>
+          <div>
+            <a
+              href={`mailto:${STORE_CONFIG.email}`}
+              className="hover:text-gold transition-colors"
+            >
+              {STORE_CONFIG.email}
+            </a>
+          </div>
+          <div>{STORE_CONFIG.phones[0].display}</div>
         </div>
       </div>
     </div>

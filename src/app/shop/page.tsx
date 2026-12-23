@@ -5,16 +5,92 @@ import { Suspense, useMemo, useState } from "react";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/catalog";
-import type { CategorySlug, PriceRangeKey, SortOption } from "@/types";
+import type { Product, SortOption } from "@/types";
 
-const CAT_OPTIONS: [CategorySlug, string][] = [
-  ["sarees", "Sarees"],
-  ["dresses", "Dresses"],
-  ["kurtis", "Kurtis"],
-  ["ethnic", "Ethnic Wear"],
-  ["western", "Western Wear"],
-  ["accessories", "Accessories"],
+interface FilterCategoryOption {
+  id: string;
+  label: string;
+  match: (p: Product) => boolean;
+}
+
+const CAT_OPTIONS: FilterCategoryOption[] = [
+  {
+    id: "three-piece-sets",
+    label: "Three-Piece Sets",
+    match: (p) => p.cat === "ethnic",
+  },
+  {
+    id: "kurtis",
+    label: "Kurtis",
+    match: (p) => p.cat === "kurtis",
+  },
+  {
+    id: "party-wear",
+    label: "Party Wear",
+    match: (p) =>
+      p.occasion === "Party" || p.sub.toLowerCase().includes("party"),
+  },
+  {
+    id: "casual-everyday",
+    label: "Casual & Everyday Wear",
+    match: (p) =>
+      p.occasion === "Casual" ||
+      p.occasion === "Daywear" ||
+      p.occasion === "Workwear",
+  },
+  {
+    id: "two-piece-coords",
+    label: "Two-Piece / Co-ord Sets",
+    match: (p) =>
+      p.sub.toLowerCase().includes("co-ord") ||
+      p.name.toLowerCase().includes("co-ord"),
+  },
+  {
+    id: "womens-jeans",
+    label: "Women's Jeans",
+    match: (p) =>
+      p.sub.toLowerCase().includes("jeans") ||
+      p.name.toLowerCase().includes("jeans"),
+  },
+  {
+    id: "jeans-kurti",
+    label: "Jeans Kurti",
+    match: (p) =>
+      p.cat === "kurtis" || p.name.toLowerCase().includes("kurti"),
+  },
+  {
+    id: "jeans-western-wear",
+    label: "Jeans Western Wear",
+    match: (p) => p.cat === "western",
+  },
+  {
+    id: "nightwear",
+    label: "Nightwear",
+    match: (p) =>
+      p.cat === "dresses" &&
+      (p.occasion === "Casual" || p.sub.toLowerCase().includes("maxi")),
+  },
+  {
+    id: "sarees",
+    label: "Sarees",
+    match: (p) => p.cat === "sarees",
+  },
+  {
+    id: "western-party-wear",
+    label: "Western Party Wear",
+    match: (p) =>
+      (p.cat === "dresses" || p.cat === "western") &&
+      (p.occasion === "Party" || p.occasion === "Evening"),
+  },
 ];
+
+const LEGACY_CAT_MAP: Record<string, string> = {
+  sarees: "sarees",
+  dresses: "party-wear",
+  kurtis: "kurtis",
+  ethnic: "three-piece-sets",
+  western: "jeans-western-wear",
+};
 
 const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL", "XXL", "Free Size"];
 
@@ -25,13 +101,6 @@ const COLOR_OPTIONS: [string, string][] = [
   ["White", "#FFFFFF"],
   ["Gold", "#C6A15B"],
   ["Rose", "#D8B4A0"],
-];
-
-const PRICE_OPTIONS: [PriceRangeKey, string][] = [
-  ["u2", "Under ₹2,000"],
-  ["25", "₹2,000 – ₹5,000"],
-  ["510", "₹5,000 – ₹10,000"],
-  ["a10", "Above ₹10,000"],
 ];
 
 const FABRIC_OPTIONS = [
@@ -46,19 +115,65 @@ function toggleInArray<T>(arr: T[], value: T): T[] {
     : [...arr, value];
 }
 
+function FilterCheckbox({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: () => void;
+}) {
+  return (
+    <label className="group flex items-center gap-3 py-[6px] text-[14px] leading-none text-ink-soft hover:text-ink cursor-pointer select-none">
+      <span className="relative inline-flex items-center justify-center w-4 h-4 shrink-0">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={onChange}
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden="true"
+          className={`w-4 h-4 rounded-[3px] border transition-colors duration-200 grid place-items-center peer-focus-visible:ring-2 peer-focus-visible:ring-gold peer-focus-visible:ring-offset-2 ${
+            checked
+              ? "bg-gold border-gold"
+              : "bg-white border-[#C9BFA9] group-hover:border-gold"
+          }`}
+        >
+          {checked && (
+            <svg
+              viewBox="0 0 12 12"
+              className="w-2.5 h-2.5 stroke-white fill-none"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M2 6.5l2.5 2.5L10 3.5" />
+            </svg>
+          )}
+        </span>
+      </span>
+      <span className="leading-[1.3]">{label}</span>
+    </label>
+  );
+}
+
 function ShopContentInner({
   initialCat,
 }: {
-  initialCat: CategorySlug | null;
+  initialCat: string | null;
 }) {
-  const [cats, setCats] = useState<CategorySlug[]>(
-    initialCat ? [initialCat] : []
+  const mappedInitial = initialCat ? LEGACY_CAT_MAP[initialCat] ?? initialCat : null;
+  const [cats, setCats] = useState<string[]>(
+    mappedInitial && CAT_OPTIONS.some((c) => c.id === mappedInitial)
+      ? [mappedInitial]
+      : []
   );
   const [sizes, setSizes] = useState<string[]>([]);
   const [colors, setColors] = useState<string[]>([]);
   const [fabrics, setFabrics] = useState<string[]>([]);
   const [occasions, setOccasions] = useState<string[]>([]);
-  const [prices, setPrices] = useState<PriceRangeKey[]>([]);
   const [avail, setAvail] = useState<("new" | "best")[]>([]);
   const [sort, setSort] = useState<SortOption>("featured");
   const [shown, setShown] = useState(12);
@@ -70,14 +185,16 @@ function ShopContentInner({
     setColors([]);
     setFabrics([]);
     setOccasions([]);
-    setPrices([]);
     setAvail([]);
     setShown(12);
   };
 
   const filtered = useMemo(() => {
     let list = PRODUCTS.slice();
-    if (cats.length) list = list.filter((p) => cats.includes(p.cat));
+    if (cats.length) {
+      const activeMatchers = CAT_OPTIONS.filter((c) => cats.includes(c.id));
+      list = list.filter((p) => activeMatchers.some((c) => c.match(p)));
+    }
     if (sizes.length)
       list = list.filter((p) => p.sizes.some((z) => sizes.includes(z)));
     if (colors.length)
@@ -89,24 +206,11 @@ function ShopContentInner({
       list = list.filter((p) => occasions.includes(p.occasion));
     if (avail.includes("new")) list = list.filter((p) => p.isNew);
     if (avail.includes("best")) list = list.filter((p) => p.isBest);
-    if (prices.length) {
-      list = list.filter((p) =>
-        prices.some(
-          (r) =>
-            (r === "u2" && p.price < 2000) ||
-            (r === "25" && p.price >= 2000 && p.price < 5000) ||
-            (r === "510" && p.price >= 5000 && p.price < 10000) ||
-            (r === "a10" && p.price >= 10000)
-        )
-      );
-    }
-    if (sort === "low") list.sort((a, b) => a.price - b.price);
-    if (sort === "high") list.sort((a, b) => b.price - a.price);
     if (sort === "newest")
       list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
     if (sort === "best") list.sort((a, b) => b.reviews - a.reviews);
     return list;
-  }, [cats, sizes, colors, fabrics, occasions, prices, avail, sort]);
+  }, [cats, sizes, colors, fabrics, occasions, avail, sort]);
 
   return (
     <>
@@ -151,19 +255,15 @@ function ShopContentInner({
                 <h4 className="font-sans text-[12px] tracking-[0.22em] uppercase font-medium mb-3.5">
                   Category
                 </h4>
-                {CAT_OPTIONS.map(([slug, label]) => (
-                  <label
-                    key={slug}
-                    className="flex items-center gap-2.5 py-[5px] text-[14px] text-ink-soft hover:text-ink cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={cats.includes(slug)}
-                      onChange={() => setCats((prev) => toggleInArray(prev, slug))}
-                      className="w-[15px] h-[15px] accent-gold cursor-pointer"
-                    />
-                    {label}
-                  </label>
+                {CAT_OPTIONS.map((opt) => (
+                  <FilterCheckbox
+                    key={opt.id}
+                    label={opt.label}
+                    checked={cats.includes(opt.id)}
+                    onChange={() =>
+                      setCats((prev) => toggleInArray(prev, opt.id))
+                    }
+                  />
                 ))}
               </div>
 
@@ -172,20 +272,12 @@ function ShopContentInner({
                   Size
                 </h4>
                 {SIZE_OPTIONS.map((s) => (
-                  <label
+                  <FilterCheckbox
                     key={s}
-                    className="flex items-center gap-2.5 py-[5px] text-[14px] text-ink-soft hover:text-ink cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={sizes.includes(s)}
-                      onChange={() =>
-                        setSizes((prev) => toggleInArray(prev, s))
-                      }
-                      className="w-[15px] h-[15px] accent-gold cursor-pointer"
-                    />
-                    {s}
-                  </label>
+                    label={s}
+                    checked={sizes.includes(s)}
+                    onChange={() => setSizes((prev) => toggleInArray(prev, s))}
+                  />
                 ))}
               </div>
 
@@ -217,45 +309,15 @@ function ShopContentInner({
 
               <div className="border-b border-line py-5">
                 <h4 className="font-sans text-[12px] tracking-[0.22em] uppercase font-medium mb-3.5">
-                  Price
-                </h4>
-                {PRICE_OPTIONS.map(([key, label]) => (
-                  <label
-                    key={key}
-                    className="flex items-center gap-2.5 py-[5px] text-[14px] text-ink-soft hover:text-ink cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={prices.includes(key)}
-                      onChange={() =>
-                        setPrices((prev) => toggleInArray(prev, key))
-                      }
-                      className="w-[15px] h-[15px] accent-gold cursor-pointer"
-                    />
-                    {label}
-                  </label>
-                ))}
-              </div>
-
-              <div className="border-b border-line py-5">
-                <h4 className="font-sans text-[12px] tracking-[0.22em] uppercase font-medium mb-3.5">
                   Fabric
                 </h4>
                 {FABRIC_OPTIONS.map((f) => (
-                  <label
+                  <FilterCheckbox
                     key={f}
-                    className="flex items-center gap-2.5 py-[5px] text-[14px] text-ink-soft hover:text-ink cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={fabrics.includes(f)}
-                      onChange={() =>
-                        setFabrics((prev) => toggleInArray(prev, f))
-                      }
-                      className="w-[15px] h-[15px] accent-gold cursor-pointer"
-                    />
-                    {f}
-                  </label>
+                    label={f}
+                    checked={fabrics.includes(f)}
+                    onChange={() => setFabrics((prev) => toggleInArray(prev, f))}
+                  />
                 ))}
               </div>
 
@@ -264,20 +326,14 @@ function ShopContentInner({
                   Occasion
                 </h4>
                 {OCCASION_OPTIONS.map((o) => (
-                  <label
+                  <FilterCheckbox
                     key={o}
-                    className="flex items-center gap-2.5 py-[5px] text-[14px] text-ink-soft hover:text-ink cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={occasions.includes(o)}
-                      onChange={() =>
-                        setOccasions((prev) => toggleInArray(prev, o))
-                      }
-                      className="w-[15px] h-[15px] accent-gold cursor-pointer"
-                    />
-                    {o}
-                  </label>
+                    label={o}
+                    checked={occasions.includes(o)}
+                    onChange={() =>
+                      setOccasions((prev) => toggleInArray(prev, o))
+                    }
+                  />
                 ))}
               </div>
 
@@ -285,28 +341,20 @@ function ShopContentInner({
                 <h4 className="font-sans text-[12px] tracking-[0.22em] uppercase font-medium mb-3.5">
                   Availability
                 </h4>
-                <label className="flex items-center gap-2.5 py-[5px] text-[14px] text-ink-soft hover:text-ink cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={avail.includes("new")}
-                    onChange={() =>
-                      setAvail((prev) => toggleInArray(prev, "new"))
-                    }
-                    className="w-[15px] h-[15px] accent-gold cursor-pointer"
-                  />
-                  New Arrivals
-                </label>
-                <label className="flex items-center gap-2.5 py-[5px] text-[14px] text-ink-soft hover:text-ink cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={avail.includes("best")}
-                    onChange={() =>
-                      setAvail((prev) => toggleInArray(prev, "best"))
-                    }
-                    className="w-[15px] h-[15px] accent-gold cursor-pointer"
-                  />
-                  Best Sellers
-                </label>
+                <FilterCheckbox
+                  label="New Arrivals"
+                  checked={avail.includes("new")}
+                  onChange={() =>
+                    setAvail((prev) => toggleInArray(prev, "new"))
+                  }
+                />
+                <FilterCheckbox
+                  label="Best Sellers"
+                  checked={avail.includes("best")}
+                  onChange={() =>
+                    setAvail((prev) => toggleInArray(prev, "best"))
+                  }
+                />
               </div>
             </aside>
 
@@ -334,8 +382,6 @@ function ShopContentInner({
                 >
                   <option value="featured">Featured</option>
                   <option value="newest">Newest</option>
-                  <option value="low">Price: Low to High</option>
-                  <option value="high">Price: High to Low</option>
                   <option value="best">Best Selling</option>
                 </select>
               </div>
@@ -387,7 +433,7 @@ function ShopContentInner({
 
 function ShopContent() {
   const searchParams = useSearchParams();
-  const initialCat = searchParams.get("cat") as CategorySlug | null;
+  const initialCat = searchParams.get("cat");
   return <ShopContentInner key={initialCat ?? "all"} initialCat={initialCat} />;
 }
 

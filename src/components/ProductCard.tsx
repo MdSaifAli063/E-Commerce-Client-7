@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
-import { fmt, IMG_BASE, off, starStr } from "@/data/catalog";
+import { IMG_BASE, starStr } from "@/data/catalog";
 import type { Product } from "@/types";
 import { Reveal } from "./Reveal";
 
@@ -15,7 +15,6 @@ interface ProductCardProps {
 export function ProductCard({ product, className = "" }: ProductCardProps) {
   const { inWish, toggleWish, buyDefault, setQuickViewProduct } = useStore();
   const wished = inWish(product.id);
-  const discount = off(product);
 
   return (
     <Reveal className={`relative group ${className}`}>
@@ -36,15 +35,6 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
         {product.isNew && (
           <span className="absolute top-3 left-3 z-10 text-[10px] tracking-[0.18em] uppercase bg-cream text-ink px-2.5 py-1 rounded-[4px] font-medium pointer-events-none">
             New
-          </span>
-        )}
-        {discount >= 30 && (
-          <span
-            className={`absolute left-3 z-10 text-[10px] tracking-[0.18em] uppercase bg-gold text-white px-2.5 py-1 rounded-[4px] font-medium pointer-events-none ${
-              product.isNew ? "top-11" : "top-3"
-            }`}
-          >
-            -{discount}%
           </span>
         )}
 
@@ -107,13 +97,6 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
           </span>{" "}
           <b className="text-gold font-medium">{product.rating}</b> (
           {product.reviews})
-        </div>
-        <div className="text-[15px] font-medium mt-1">
-          {fmt(product.price)}
-          <s className="text-ink-soft font-light ml-2 text-[13px]">
-            {fmt(product.mrp)}
-          </s>
-          <span className="text-gold text-[12px] ml-2">{discount}% off</span>
         </div>
       </div>
     </Reveal>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/context/StoreContext";
-import { fmt, PRODUCTS } from "@/data/catalog";
+import { PRODUCTS } from "@/data/catalog";
 
 const TRENDING = [
   "Saree",
@@ -153,7 +153,7 @@ export function SearchVeil() {
                 >
                   <span className="text-ink">{p.name}</span>
                   <span className="text-[11px] tracking-[0.2em] uppercase text-sand">
-                    {fmt(p.price)}
+                    {p.sub}
                   </span>
                 </Link>
               ))}

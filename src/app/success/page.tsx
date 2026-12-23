@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useStore } from "@/context/StoreContext";
-import { byId, fmt, IMG_BASE } from "@/data/catalog";
+import { byId, IMG_BASE } from "@/data/catalog";
 
 export default function SuccessPage() {
   const router = useRouter();
@@ -84,24 +84,14 @@ export default function SuccessPage() {
                   {p.name} × {item.qty}
                 </span>
               </span>
-              <span>{fmt(p.price * item.qty)}</span>
+              <span>Price on request</span>
             </div>
           );
         })}
 
-        {lastOrder.disc > 0 && (
-          <div className="flex justify-between text-[14px] py-[9px] text-ink-soft">
-            <span>Discount</span>
-            <span>−{fmt(lastOrder.disc)}</span>
-          </div>
-        )}
-        <div className="flex justify-between text-[14px] py-[9px] text-ink-soft">
-          <span>Shipping</span>
-          <span>{lastOrder.ship ? `₹${lastOrder.ship}` : "FREE"}</span>
-        </div>
-        <div className="flex justify-between border-t border-line mt-2.5 pt-4 text-ink font-medium text-[17px]">
-          <span>Total Paid</span>
-          <span>{fmt(lastOrder.total)}</span>
+        <div className="flex justify-between border-t border-line mt-2.5 pt-4 text-ink font-medium text-[15px]">
+          <span>Pricing</span>
+          <span>Confirmed via WhatsApp</span>
         </div>
         <div className="flex justify-between text-[14px] text-ink-soft border-t border-line mt-2.5 pt-3.5">
           <span>Deliver To</span>

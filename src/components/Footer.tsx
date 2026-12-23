@@ -1,17 +1,39 @@
+import Image from "next/image";
 import Link from "next/link";
+import { STORE_CONFIG, buildWhatsAppUrl } from "@/data/storeConfig";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-[#CFC8BE] mt-[90px]">
+    <footer className="bg-ink text-[#CFC8BE]">
       <div className="w-[min(1280px,92%)] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] gap-9 py-[50px] lg:pt-[70px] lg:pb-[50px]">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] gap-9 py-[50px] lg:pt-[70px] lg:pb-[50px]">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <span className="font-serif text-[28px] tracking-[0.35em] font-semibold text-cream block">
-              AVANY<em className="text-gold not-italic">A</em>
-            </span>
+            <Link
+              href="/"
+              aria-label="Skanda Fashion Home"
+              className="inline-flex items-center gap-3.5"
+            >
+              <span className="bg-cream rounded-[8px] px-2.5 py-2 inline-flex items-center justify-center shrink-0">
+                <Image
+                  src="/assets/skanda-monogram.png"
+                  alt="Skanda Fashion monogram"
+                  width={56}
+                  height={78}
+                  className="h-[46px] w-auto object-contain mix-blend-multiply"
+                />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="font-serif text-[26px] tracking-[0.2em] font-semibold text-cream">
+                  SKANDA
+                </span>
+                <span className="font-sans text-[11px] tracking-[0.44em] font-medium text-gold mt-1.5 pl-[1px]">
+                  FASHION
+                </span>
+              </span>
+            </Link>
             <p className="text-[13px] mt-4 mb-[22px] max-w-[280px] text-[#9d958a]">
               Timeless Indian fashion, thoughtfully crafted for the modern
-              woman. Designed in Jaipur, worn with love everywhere.
+              woman. Curated collections at {STORE_CONFIG.name}.
             </p>
             <div className="flex gap-3">
               <Link
@@ -75,16 +97,16 @@ export function Footer() {
 
           <div>
             <h5 className="text-[11px] tracking-[0.28em] uppercase text-cream mb-5 font-medium font-sans">
-              Shop
+              Quick Links
             </h5>
             <div className="flex flex-col">
               {[
+                { href: "/", label: "Home" },
+                { href: "/shop", label: "Shop" },
+                { href: "/about", label: "About Us" },
+                { href: "/contact", label: "Contact Us" },
                 { href: "/sarees", label: "Sarees" },
-                { href: "/dresses", label: "Dresses" },
-                { href: "/kurtis", label: "Kurtis" },
-                { href: "/ethnic", label: "Ethnic Wear" },
                 { href: "/western", label: "Western Wear" },
-                { href: "/new", label: "New Arrivals" },
               ].map((l) => (
                 <Link
                   key={l.href}
@@ -103,32 +125,11 @@ export function Footer() {
             </h5>
             <div className="flex flex-col">
               {[
-                { href: "/contact", label: "Contact" },
+                { href: "/contact", label: "Contact Page" },
                 { href: "/faq", label: "FAQ" },
                 { href: "/shipping", label: "Shipping" },
                 { href: "/shipping#returns", label: "Returns" },
                 { href: "/faq#size-guide", label: "Size Guide" },
-              ].map((l) => (
-                <Link
-                  key={l.label}
-                  href={l.href}
-                  className="text-[13px] py-1.5 text-[#9d958a] hover:text-cream hover:pl-1.5 transition-all"
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h5 className="text-[11px] tracking-[0.28em] uppercase text-cream mb-5 font-medium font-sans">
-              About
-            </h5>
-            <div className="flex flex-col">
-              {[
-                { href: "/about", label: "About Us" },
-                { href: "/about#story", label: "Our Story" },
-                { href: "/contact", label: "Careers" },
               ].map((l) => (
                 <Link
                   key={l.label}
@@ -160,10 +161,36 @@ export function Footer() {
               </Link>
             </div>
           </div>
+
+          <div>
+            <h5 className="text-[11px] tracking-[0.28em] uppercase text-cream mb-5 font-medium font-sans">
+              Contact
+            </h5>
+            <div className="flex flex-col space-y-2 text-[13px] text-[#9d958a]">
+              <span className="text-cream font-medium">{STORE_CONFIG.name}</span>
+              <a
+                href={`mailto:${STORE_CONFIG.email}`}
+                className="hover:text-gold transition-colors break-all"
+              >
+                {STORE_CONFIG.email}
+              </a>
+              {STORE_CONFIG.phones.map((phone) => (
+                <a
+                  key={phone.number}
+                  href={buildWhatsAppUrl(phone.whatsappUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gold transition-colors"
+                >
+                  {phone.display}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="border-t border-[#4a443d] py-[22px] flex justify-between items-center text-[12px] text-[#9d958a] gap-3 flex-wrap">
-          <span>© 2026 Avanya. All Rights Reserved.</span>
+          <span>© 2026 {STORE_CONFIG.name}. All Rights Reserved.</span>
           <span>Handcrafted with love in India</span>
         </div>
       </div>
