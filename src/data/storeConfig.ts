@@ -6,6 +6,7 @@ export interface StorePhone {
 
 export const STORE_CONFIG = {
   name: "Skanda Fashions",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.skandafashions.shop",
   email: "skandafashion666@gmail.com",
   whatsappGreeting:
     "Hello Skanda Fashions! I am interested in your clothing collection. Please share the latest offers.",
@@ -21,9 +22,9 @@ export const STORE_CONFIG = {
       whatsappUrl: "https://wa.me/918495825286",
     },
     {
-      display: "+91 6360136973",
-      number: "916360136973",
-      whatsappUrl: "https://wa.me/916360136973",
+      display: "+91 6360136913",
+      number: "916360136913",
+      whatsappUrl: "https://wa.me/916360136913",
     },
   ] satisfies StorePhone[],
 
@@ -37,16 +38,19 @@ export const STORE_CONFIG = {
    * Example directions URL:
    *   "https://www.google.com/maps/dir/?api=1&destination=Your+Shop+Address"
    */
-  address: "",
-  googleMapsEmbedUrl: "",
-  googleMapsDirectionsUrl: "",
+  address: "Kengeri Satellite Town, Bengaluru, Karnataka - 560060",
+  googleMapsEmbedUrl:
+    "https://maps.google.com/maps?q=Kengeri%20Satellite%20Town%2C%20Bengaluru%2C%20Karnataka%20560060&t=&z=15&ie=UTF8&iwloc=&output=embed",
+  googleMapsDirectionsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Kengeri+Satellite+Town+Bengaluru+560060",
 
   /**
    * CONTACT FORM BACKEND PLACEHOLDER:
    * Set NEXT_PUBLIC_CONTACT_FORM_ENDPOINT in your environment (e.g. .env.local)
    * to connect the enquiry form to a real backend API or form service.
    */
-  contactFormEndpoint: process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT ?? "",
+  contactFormEndpoint:
+    process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT || "/api/contact",
 } as const;
 
 export function buildWhatsAppUrl(baseUrl: string, message?: string): string {

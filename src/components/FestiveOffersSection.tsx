@@ -83,18 +83,28 @@ export function FestiveOffersSection() {
           ))}
         </div>
 
-        <Reveal className="mt-10 sm:mt-12 pt-8 border-t border-line/80 text-center">
-          <div className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-ink-soft mb-4">
-            Complete Ladies&rsquo; Wear Collections
+        <Reveal className="mt-10 sm:mt-14 pt-9 border-t border-line/80">
+          <div className="text-center mb-6">
+            <div className="text-[11px] tracking-[0.28em] uppercase text-gold font-medium">
+              Complete Ladies&rsquo; Wear Collections
+            </div>
           </div>
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-3.5">
             {COMPLETE_COLLECTIONS.map((col) => (
               <Link
                 key={col.name}
                 href={col.href}
-                className="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase px-3.5 py-2 rounded-full bg-white border border-line text-ink-soft hover:border-gold hover:text-ink transition-colors"
+                className="group flex items-center justify-between gap-2 px-4 py-3.5 rounded-[10px] bg-white border border-line text-ink hover:bg-ink hover:text-cream hover:border-ink transition-all duration-300 shadow-[0_2px_8px_rgba(43,39,35,0.03)]"
               >
-                {col.name}
+                <span className="text-[11px] sm:text-[12px] tracking-[0.12em] uppercase font-medium truncate">
+                  {col.name}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-gold group-hover:text-gold-soft group-hover:translate-x-0.5 transition-all text-[13px] shrink-0"
+                >
+                  →
+                </span>
               </Link>
             ))}
           </div>

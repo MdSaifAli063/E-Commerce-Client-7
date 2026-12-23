@@ -56,8 +56,8 @@ export function MobileNav() {
               <span className="font-serif text-[20px] tracking-[0.18em] font-semibold text-ink">
                 SKANDA
               </span>
-              <span className="font-sans text-[9.5px] tracking-[0.42em] font-medium text-gold mt-1 pl-[1px]">
-                FASHION
+              <span className="font-sans text-[9.5px] tracking-[0.36em] font-semibold text-gold mt-1 pl-[1px]">
+                FASHIONS
               </span>
             </span>
           </Link>

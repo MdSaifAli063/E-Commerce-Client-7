@@ -15,18 +15,25 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[78vh] sm:min-h-[92vh] flex items-center overflow-hidden bg-beige">
+      <section className="relative min-h-[82vh] sm:min-h-[92vh] pt-44 pb-8 sm:py-24 flex items-end sm:items-center overflow-hidden bg-beige">
         <div className="absolute inset-0">
           <Image
             src={`${IMG_BASE}hero.jpg`}
-            alt="Skanda Fashion — elegant Indian fashion"
+            alt="Skanda Fashions — elegant Indian fashion"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[62%_20%] sm:object-[70%_20%] animate-hero-zoom"
+            className="object-cover object-[65%_15%] sm:object-[70%_20%] animate-hero-zoom"
           />
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 sm:hidden"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(248,243,234,.78) 0%, rgba(248,243,234,.55) 50%, rgba(248,243,234,.22) 100%)",
+            }}
+          />
+          <div
+            className="hidden sm:block absolute inset-0"
             style={{
               background:
                 "linear-gradient(100deg, rgba(248,243,234,.96) 0%, rgba(248,243,234,.85) 34%, rgba(248,243,234,.25) 62%, rgba(237,227,211,.05) 100%)",
@@ -35,38 +42,41 @@ export default function HomePage() {
         </div>
 
         <div className="w-[min(1280px,92%)] mx-auto relative z-10">
-          <div className="max-w-[640px]">
-            <div className="text-[11px] tracking-[0.32em] uppercase text-gold font-medium animate-fade-up">
-              The Festive Edit · 2026
+          <div className="max-w-[340px] sm:max-w-[520px] mx-auto sm:mx-0 text-center sm:text-left">
+            <div className="text-[10.5px] sm:text-[11px] tracking-[0.26em] sm:tracking-[0.32em] uppercase text-[#8C6D38] sm:text-[#9A7A44] font-semibold animate-fade-up">
+              Festival Offer · Up to 30% Off
             </div>
             <h1
-              className="font-serif text-[clamp(42px,6.4vw,84px)] leading-[1.08] mt-[18px] mb-[22px] animate-fade-up"
+              className="font-serif text-[clamp(36px,5.2vw,70px)] leading-[1.08] mt-3 sm:mt-[18px] mb-4 sm:mb-[22px] text-ink animate-fade-up"
               style={{ animationDelay: "0.15s" }}
             >
-              Elegance,
+              Western &amp; Indian
               <br />
-              <em className="italic text-gold">Woven For You</em>
+              <em className="italic text-[#8C6D38] sm:text-[#9A7A44]">
+                Collection
+              </em>
             </h1>
             <p
-              className="text-[17px] text-ink-soft max-w-[440px] mb-9 animate-fade-up"
+              className="text-[14px] sm:text-[17px] text-ink sm:text-ink-soft font-normal sm:font-light max-w-[440px] mx-auto sm:mx-0 mb-7 sm:mb-9 animate-fade-up"
               style={{ animationDelay: "0.35s" }}
             >
-              Discover timeless styles designed to make every moment beautiful
-              — handwoven sarees, sculpted dresses and heirloom ethnic wear.
+              30% Off on Sarees, Western Wear &amp; Party Wear 3-Piece Sets,
+              plus 10%–15% Off on Kurtis, 2-Piece Co-ord Sets, Jeans, Night Wear
+              &amp; more.
             </p>
             <div
-              className="flex gap-4 flex-wrap animate-fade-up"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-up"
               style={{ animationDelay: "0.55s" }}
             >
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center text-[12px] tracking-[0.22em] uppercase font-medium px-[34px] py-4 rounded-[6px] bg-ink text-cream hover:bg-[#443d36] hover:-translate-y-0.5 transition-all"
+                className="w-full sm:w-auto min-h-[46px] sm:min-h-[48px] inline-flex items-center justify-center text-[11px] sm:text-[12px] tracking-[0.22em] uppercase font-medium px-6 sm:px-[34px] py-3.5 sm:py-4 rounded-[6px] bg-ink text-cream hover:bg-[#443d36] hover:-translate-y-0.5 transition-all"
               >
                 Shop Collection
               </Link>
               <Link
                 href="/new"
-                className="inline-flex items-center justify-center text-[12px] tracking-[0.22em] uppercase font-medium px-[34px] py-4 rounded-[6px] border border-ink text-ink hover:bg-ink hover:text-cream transition-all"
+                className="w-full sm:w-auto min-h-[46px] sm:min-h-[48px] inline-flex items-center justify-center text-[11px] sm:text-[12px] tracking-[0.22em] uppercase font-medium px-6 sm:px-[34px] py-3.5 sm:py-4 rounded-[6px] border border-ink text-ink bg-cream/75 sm:bg-transparent hover:bg-ink hover:text-cream transition-all"
               >
                 Explore New Arrivals
               </Link>
@@ -74,7 +84,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-[10px] tracking-[0.4em] uppercase text-ink-soft flex flex-col items-center gap-2.5">
+        <div className="hidden sm:flex absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-[10px] tracking-[0.4em] uppercase text-ink-soft flex-col items-center gap-2.5">
           <span>Scroll</span>
           <span className="w-px h-11 bg-gradient-to-b from-gold to-transparent animate-hint" />
         </div>

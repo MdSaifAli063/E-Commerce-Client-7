@@ -239,6 +239,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const applyCoupon = useCallback(
     (rawCode: string) => {
       const normalized = rawCode.trim().toUpperCase();
+      if (normalized === "XMAS30") {
+        setCouponRate(0.3);
+        setCouponCode(normalized);
+        showToast("Christmas coupon applied — 30% off");
+        return true;
+      }
+      if (normalized === "SKANDA15") {
+        setCouponRate(0.15);
+        setCouponCode(normalized);
+        showToast("Coupon applied — 15% off");
+        return true;
+      }
       if (normalized === "SKANDA10") {
         setCouponRate(0.1);
         setCouponCode(normalized);

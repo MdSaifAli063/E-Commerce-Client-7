@@ -30,7 +30,7 @@ export interface ShopCollectionLink {
  * Displayed automatically whenever no individual festival below is active.
  */
 export const DEFAULT_FESTIVE_PROMO = {
-  eyebrow: "FESTIVE SPECIAL OFFERS",
+  eyebrow: "FESTIVAL OFFER · UP TO 30% OFF",
   heading: "FESTIVE FASHION SALE",
   subtitle: "Celebrate Every Festival with Style and Elegance.",
   highlight: "UP TO 30% OFF",
@@ -152,17 +152,18 @@ export const FESTIVE_OFFER_CARDS: FestiveOfferCard[] = [
  * Mapped to existing storefront routes.
  */
 export const COMPLETE_COLLECTIONS: ShopCollectionLink[] = [
-  { name: "Three-Piece Sets", href: "/ethnic" },
-  { name: "Kurtis", href: "/kurtis" },
-  { name: "Party Wear", href: "/dresses" },
-  { name: "Casual & Everyday Wear", href: "/shop" },
-  { name: "Two-Piece / Co-ord Sets", href: "/western" },
-  { name: "Women's Jeans", href: "/western?sub=Jeans" },
-  { name: "Jeans Kurti", href: "/kurtis" },
-  { name: "Jeans Western Wear", href: "/western?sub=Jeans" },
-  { name: "Nightwear", href: "/dresses" },
+  { name: "3-Piece Sets", href: "/ethnic" },
+  { name: "Kurtis & Pants", href: "/kurtis" },
+  { name: "2-Piece Co-ord Sets", href: "/western?sub=2-Piece%20Co-ord%20Sets" },
   { name: "Sarees", href: "/sarees" },
-  { name: "Western Party Wear", href: "/dresses?sub=Party%20Dresses" },
+  { name: "Chudidar & Anarkali", href: "/ethnic" },
+  { name: "Sharara Sets", href: "/ethnic" },
+  { name: "Western Party Wear", href: "/dresses?sub=Western%20Party%20Wear" },
+  { name: "Women's Jeans", href: "/western?sub=Jeans" },
+  { name: "Short Western Skirts", href: "/western?sub=Short%20Western%20Skirt" },
+  { name: "Short Tops", href: "/western?sub=Short%20Tops" },
+  { name: "Night Wear", href: "/shop?cat=accessories" },
+  { name: "Leggings & Palazzo", href: "/shop?cat=accessories" },
 ];
 
 export function getActiveFestivalPromotion(

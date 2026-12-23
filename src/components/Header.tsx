@@ -35,33 +35,43 @@ function MarqueeSegment({ isDuplicate = false }: { isDuplicate?: boolean }) {
       <Link
         href="/#festive-offers"
         tabIndex={isDuplicate ? -1 : undefined}
-        className="text-gold-soft hover:text-cream transition-colors duration-200"
+        className="text-[#F3DEC0] font-semibold hover:text-white transition-colors duration-200"
       >
         {promoLabel} · {DEFAULT_FESTIVE_PROMO.highlight}
       </Link>
-      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
-        ·
+      <span className="mx-3.5 sm:mx-5 text-gold" aria-hidden="true">
+        ✦
       </span>
-      <span>Sarees, Western Wear &amp; Party Sets 30% OFF</span>
-      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
-        ·
+      <span className="text-cream font-medium">
+        Sarees, Western Wear &amp; Party Wear 3-Piece Sets 30% OFF
       </span>
-      <span>Other Collections 10%–15% OFF</span>
-      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
-        ·
+      <span className="mx-3.5 sm:mx-5 text-gold" aria-hidden="true">
+        ✦
       </span>
-      <span>Visit Our Shop</span>
-      <span className="mx-3 sm:mx-4 text-gold/60" aria-hidden="true">
-        ·
+      <span className="text-cream font-medium">
+        Remaining Ladies Wear 10%–15% OFF
+      </span>
+      <span className="mx-3.5 sm:mx-5 text-gold" aria-hidden="true">
+        ✦
+      </span>
+      <Link
+        href="/#store-location"
+        tabIndex={isDuplicate ? -1 : undefined}
+        className="text-[#F3DEC0] font-medium hover:text-white transition-colors duration-200"
+      >
+        Visit Us: Kengeri Satellite Town, Bengaluru
+      </Link>
+      <span className="mx-3.5 sm:mx-5 text-gold" aria-hidden="true">
+        ✦
       </span>
       <Link
         href="/contact"
         tabIndex={isDuplicate ? -1 : undefined}
-        className="text-gold-soft hover:text-cream transition-colors duration-200 underline underline-offset-4 decoration-gold/60 hover:decoration-cream"
+        className="text-[#F3DEC0] font-semibold hover:text-white transition-colors duration-200 underline underline-offset-4 decoration-gold hover:decoration-white"
       >
-        VISIT OUR SHOP | CONTACT US
+        Contact Us · +91 91872 23929
       </Link>
-      <span className="mx-5 sm:mx-8 text-gold/70" aria-hidden="true">
+      <span className="mx-5 sm:mx-8 text-gold" aria-hidden="true">
         ✦
       </span>
     </div>
@@ -95,7 +105,7 @@ export function Header() {
       <div
         role="region"
         aria-label="Store announcements and contact information"
-        className="marquee-container w-full overflow-hidden bg-ink text-cream text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.24em] uppercase py-[9px] font-normal"
+        className="marquee-container w-full overflow-hidden bg-ink text-cream text-[11px] sm:text-[12px] tracking-[0.16em] sm:tracking-[0.22em] uppercase min-h-[38px] flex items-center font-medium border-b border-gold/25"
       >
         <div className="marquee-track">
           <MarqueeSegment />
@@ -140,11 +150,11 @@ export function Header() {
               className="h-[36px] sm:h-[52px] w-auto object-contain mix-blend-multiply"
             />
             <span className="flex flex-col leading-none">
-              <span className="font-serif text-[16px] sm:text-[24px] tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-ink">
+              <span className="font-serif text-[17px] sm:text-[24px] tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-ink">
                 SKANDA
               </span>
-              <span className="font-sans text-[8px] sm:text-[10.5px] tracking-[0.34em] sm:tracking-[0.42em] font-medium text-gold mt-0.5 sm:mt-1 pl-[1px]">
-                FASHION
+              <span className="font-sans text-[8.5px] sm:text-[10.5px] tracking-[0.3em] sm:tracking-[0.38em] font-semibold text-gold mt-0.5 sm:mt-1 pl-[1px]">
+                FASHIONS
               </span>
             </span>
           </Link>
@@ -160,8 +170,8 @@ export function Header() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className={`text-[10.5px] xl:text-[11.5px] tracking-[0.11em] xl:tracking-[0.15em] uppercase font-normal whitespace-nowrap relative py-1.5 text-ink after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-px after:bg-gold after:transition-all after:duration-350 ${
-                        active ? "after:w-full" : "after:w-0 hover:after:w-full"
+                      className={`text-[11px] xl:text-[12px] tracking-[0.12em] xl:tracking-[0.16em] uppercase font-medium whitespace-nowrap relative py-1.5 text-ink hover:text-gold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-350 ${
+                        active ? "after:w-full text-gold" : "after:w-0 hover:after:w-full"
                       }`}
                     >
                       {link.label}
