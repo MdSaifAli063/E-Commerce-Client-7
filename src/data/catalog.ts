@@ -623,7 +623,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Where is your physical store located?",
-    a: "Visit us at Skanda Fashions, Kengeri Satellite Town, Bengaluru – 560060, or call us on +91 91872 23929, +91 84958 25286, or +91 63601 36913.",
+    a: "Visit us at Skanda Fashions, #867, 1st Main Road, Kengeri Satellite Town, Behind Maruthi Medical, Bengaluru - 560060, or call us on +91 91872 23929, +91 84958 25286, or +91 63601 36913.",
   },
 ];
 
