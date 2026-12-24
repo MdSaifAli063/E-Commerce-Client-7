@@ -38,11 +38,12 @@ export const STORE_CONFIG = {
    * Example directions URL:
    *   "https://www.google.com/maps/dir/?api=1&destination=Your+Shop+Address"
    */
-  address: "Kengeri Satellite Town, Bengaluru, Karnataka - 560060",
+  address:
+    "#867, 1st Main Road, Kengeri Satellite Town, Behind Maruthi Medical, Bengaluru - 560060",
   googleMapsEmbedUrl:
-    "https://maps.google.com/maps?q=Kengeri%20Satellite%20Town%2C%20Bengaluru%2C%20Karnataka%20560060&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    "https://maps.google.com/maps?q=%23867%201st%20Main%20Road%2C%20Kengeri%20Satellite%20Town%2C%20Behind%20Maruthi%20Medical%2C%20Bengaluru%20560060&t=&z=17&ie=UTF8&iwloc=&output=embed",
   googleMapsDirectionsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Kengeri+Satellite+Town+Bengaluru+560060",
+    "https://www.google.com/maps/search/?api=1&query=867+1st+Main+Road+Kengeri+Satellite+Town+Behind+Maruthi+Medical+Bengaluru+560060",
 
   /**
    * CONTACT FORM BACKEND PLACEHOLDER:

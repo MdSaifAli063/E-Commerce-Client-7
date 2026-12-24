@@ -124,7 +124,8 @@ const STORE_JSON_LD = {
       paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Net Banking",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Kengeri Satellite Town",
+        streetAddress:
+          "#867, 1st Main Road, Kengeri Satellite Town, Behind Maruthi Medical",
         addressLocality: "Bengaluru",
         addressRegion: "Karnataka",
         postalCode: "560060",
