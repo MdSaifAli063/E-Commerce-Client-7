@@ -152,6 +152,7 @@ const STORE_JSON_LD = {
         },
       ],
       hasMap: STORE_CONFIG.googleMapsDirectionsUrl,
+      sameAs: ["https://www.instagram.com/skanda255"],
     },
     {
       "@type": "WebSite",

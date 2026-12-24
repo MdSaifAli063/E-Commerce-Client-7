@@ -36,8 +36,10 @@ export function Footer() {
               with timeless elegance at {STORE_CONFIG.name}.
             </p>
             <div className="flex gap-3">
-              <Link
-                href="/contact"
+              <a
+                href="https://www.instagram.com/skanda255"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="w-[38px] h-[38px] border border-gold/40 rounded-full grid place-items-center hover:bg-gold hover:border-gold transition-colors group"
               >
@@ -50,7 +52,7 @@ export function Footer() {
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="0.8" fill="#F8F3EA" />
                 </svg>
-              </Link>
+              </a>
               <Link
                 href="/contact"
                 aria-label="Facebook"
@@ -62,20 +64,6 @@ export function Footer() {
                   strokeWidth={1.5}
                 >
                   <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8z" />
-                </svg>
-              </Link>
-              <Link
-                href="/contact"
-                aria-label="Pinterest"
-                className="w-[38px] h-[38px] border border-gold/40 rounded-full grid place-items-center hover:bg-gold hover:border-gold transition-colors group"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-4 h-4 stroke-cream group-hover:stroke-white fill-none"
-                  strokeWidth={1.5}
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M9 20c1-3 1.5-5.5 2-8m0 0c.2-1.2 1-2 2-2 1.4 0 2.2 1 2.2 2.4 0 2-1.2 3.6-2.8 3.6-1 0-1.7-.6-1.9-1.4" />
                 </svg>
               </Link>
               <Link

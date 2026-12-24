@@ -319,22 +319,29 @@ export default function HomePage() {
       <section className="py-16 md:py-[88px]">
         <div className="w-[min(1280px,92%)] mx-auto">
           <Reveal className="text-center mb-8 sm:mb-12">
-            <div className="text-[11px] tracking-[0.32em] uppercase text-gold font-medium">
-              @skandafashion.official
-            </div>
+            <a
+              href="https://www.instagram.com/skanda255"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] tracking-[0.32em] uppercase text-gold font-medium hover:underline underline-offset-4"
+            >
+              @skanda255
+            </a>
             <h2 className="font-serif text-[clamp(28px,4vw,44px)] mt-2.5 mb-2">
               Follow Our Style
             </h2>
             <p className="text-ink-soft text-[15px] tracking-[0.02em]">
-              Real women, real moments, real Skanda Fashion.
+              Real women, real moments, real Skanda Fashions.
             </p>
           </Reveal>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {IG_IMAGES.map((g, i) => (
               <Reveal key={g} delayMs={i * 60}>
-                <Link
-                  href="/contact"
+                <a
+                  href="https://www.instagram.com/skanda255"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative rounded-[8px] overflow-hidden aspect-square bg-beige block"
                 >
                   <Image
@@ -355,7 +362,7 @@ export default function HomePage() {
                       <circle cx="12" cy="12" r="4" />
                     </svg>
                   </span>
-                </Link>
+                </a>
               </Reveal>
             ))}
           </div>
